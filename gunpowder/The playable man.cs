@@ -12,7 +12,6 @@ namespace MohawkGame2D
         public static float screenoffset;
         Vector2 velocity;
         Color JohnWickColor;
-
         bool coliding;
 
         public void Setup()
@@ -31,6 +30,13 @@ namespace MohawkGame2D
         public void Move()
         {
             Vector2 trymove = Vector2.Zero;
+            if (Input.IsKeyboardKeyDown(KeyboardKey.R)) //gameover screen test, only the text shows up
+            {
+                Draw.SetFillColor(0, 0, 0, 255);
+                Draw.Rectangle(1000, 600, Window.Height, Window.Width);
+                Text.Draw("Game Over", Window.Width / 286, Window.Height / 500);
+                Text.Color = new Color(255, 255, 255);
+            }
             if (Input.IsKeyboardKeyDown(KeyboardKey.Right))
             {
                 position.X += 2;
@@ -86,7 +92,20 @@ namespace MohawkGame2D
                 //bool jumped;
                 position.X += trymove.X;
                 position.Y += trymove.Y;
-            }   
+            }
+            float JohnwickY = position.Y;
+            float JohnwickX = position.X;
+            if (JohnwickY >= 3000) // doesn't work for some reason...
+            {
+                Draw.SetFillColor(0, 0, 0);
+                Draw.Rectangle(0, 0, Window.Width, Window.Height);
+                Text.Color = new Color(255, 255, 255);
+                Text.Draw("Game Over", 420, 285);
+            }
+            else
+            {
+                Text.Color = new Color(0, 0, 0); //YES SOME SMALL ASS COMMAND THAT ACTUALLY WORKS LOGICALLY LETS GO!!
+            }
         }
     }
 

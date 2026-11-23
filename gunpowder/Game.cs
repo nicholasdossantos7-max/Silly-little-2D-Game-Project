@@ -41,7 +41,7 @@ namespace MohawkGame2D
         JohnWick johnwick = new JohnWick();
         HelenWick helenwick = new HelenWick();
 
-        Gorg gorg = new Gorg();
+        //Gorg gorg = new Gorg();
 
         public void Setup()
         {
@@ -52,8 +52,7 @@ namespace MohawkGame2D
             
             johnwick.Setup();
             //helenwick.Setup(); //probably won't work for numerous reasons
-            gorg.Setup();
-
+            //gorg.Setup();
             
         }
 
@@ -78,8 +77,8 @@ namespace MohawkGame2D
             }
 
             johnwick.Update();
-            helenwick.Update();
-            gorg.Update(); // I don't know if this will work, but I'm trying to make it so the enemy be seen on the screen.
+            //helenwick.Update();
+            //gorg.Update(); // I don't know if this will work, but I'm trying to make it so the enemy be seen on the screen.
 
             {
                 Draw.SetFillColor(0, 0, 0, 0);

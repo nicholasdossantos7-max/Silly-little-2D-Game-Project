@@ -37,7 +37,7 @@ namespace MohawkGame2D
 
         public void Update()
         {
-            position = JohnWick.screenoffset + buildingoffset;
+            position = JohnWick.screenoffset + buildingoffset; //What allowes the backgrounds to move
 
 
             //building 1
