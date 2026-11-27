@@ -36,8 +36,8 @@ namespace MohawkGame2D
         ///     Setup runs once before the game loop begins.
         /// </summary>
         /// 
-        public static City[] city = new City[10];
-        City[] ytic = new City[10];
+        public static City[] city = new City[1000];
+        City[] ytic = new City[1000];
         JohnWick johnwick = new JohnWick();
         HelenWick helenwick = new HelenWick();
 
@@ -64,7 +64,7 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(200,235,255);
-            Text.Draw("Gunpowder", 340, 150);
+            //Text.Draw("Gunpowder", 340, 150);
 
             for (int i = 0; i < ytic.Length; i++)
             {
@@ -93,7 +93,7 @@ namespace MohawkGame2D
 
             //Hidden Debug menu
             bool showtext = false;
-            if (Input.IsKeyboardKeyDown(KeyboardKey.F1))
+            if (Input.IsKeyboardKeyDown(KeyboardKey.Tab))
             {
                 showtext = !showtext;
             }
@@ -104,6 +104,7 @@ namespace MohawkGame2D
                 Text.Draw("Mouse Position: " + Input.GetMouseX() + ", " + Input.GetMouseY(), 10, 30);
                 Text.Draw("Window Size: " + Window.Width + ", " + Window.Height, 10, 55);
                 Text.Draw("John Wick Position: " + johnwick.position.X + ", " + johnwick.position.Y, 10, 80);
+                //Text.Draw("Building Count:")
                 //Text.Draw("Helen Wick Position: " + helenwick.position.X + ", " + helenwick.position.Y, 10, 110);
                 //Text.Draw("Enemy count: " + city.Length, 10, 130); //This doesn't work even if there were enemies
                 //Text.Draw("Enemy position: " + gorg.position.X + ", " + gorg.position.Y, 10, 155);
@@ -121,6 +122,7 @@ namespace MohawkGame2D
             for (int i = 0; i<city.Length; i++)
             {
                 city[i] = new City();
+
                 city[i].Setup(i);
     }
 
@@ -131,5 +133,11 @@ namespace MohawkGame2D
                 ytic[i].Setup(i);
             }
         }
+        public void Scoreboard()
+        {
+            showtext = true;
+            Text.Draw("Score", 900, 10); //ok screw it, this doesn't work
+
+        }   
     }
 }

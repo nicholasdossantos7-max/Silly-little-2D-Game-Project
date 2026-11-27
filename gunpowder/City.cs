@@ -12,12 +12,14 @@ namespace MohawkGame2D
         Color BuildingColor;
 
         float buildingoffset;
+        float backbuildingoffset;
         public bool invert = false;
+        public bool citybuilt;
 
         public void Setup(int offset) //it kinda looks like geomtry dash
         {
             
-            buildingoffset = offset * 115;
+            buildingoffset = offset * 300;
             //front buildings\
             if (invert == false)
             {
@@ -28,7 +30,7 @@ namespace MohawkGame2D
             else
             {
                 //back buildings
-                buildingoffset = offset * 100;
+                backbuildingoffset = offset * 10;
                 position = buildingoffset;
                 size = Random.Vector2(20, 230, -700, -200); //skinnier
                 BuildingColor = new Color(80, 80, Random.Integer(80, 100));
@@ -37,7 +39,7 @@ namespace MohawkGame2D
 
         public void Update()
         {
-            position = JohnWick.screenoffset + buildingoffset; //What allowes the backgrounds to move
+            position = JohnWick.screenoffset + buildingoffset + backbuildingoffset; //What allowes the backgrounds to move
 
 
             //building 1
